@@ -21,7 +21,7 @@
     "better-sqlite3": "13.2.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.30.6",
+    "react-router-dom": "^7.18.7",
     "strapi-plugin-lms": "0.0.2",
     "styled-components": "^6.7.0"
   },
@@ -38,5 +38,25 @@
   "strapi": {
     "uuid": "274df3c8-e39c-4460-b0ce-21e5596aaba6"
   },
-  "packageManager": "yarn@4.12.0"
+  "packageManager": "yarn@4.12.0",
+  "overrides": {
+    "tar": "^8.1.9",
+    "zod": "^4.6.7",
+    "vite": "^7.3.7",
+    "koa-session": {
+      ".": "^7.0.2",
+      "zod": "^3.25.76"
+    },
+    "glob": "^15",
+    "minimatch": "^11.0.8",
+    "semver": "^7.8.6",
+    "esbuild": "^0.25.0",
+    "@hono/node-server": "^2.1.3",
+    "css-what": "^8.0.1",
+    "react-router-dom": "$react-router-dom",
+    "react-router": "^7.18.7",
+    "koa-body": {
+      ".": "^8.0.1"
+    }
+  }
 }
