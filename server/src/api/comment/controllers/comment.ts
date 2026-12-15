@@ -15,7 +15,7 @@ export default factories.createCoreController(
         return ctx.unauthorized("You must be logged in to comment");
       }
 
-      const { data } = ctx.request.body;
+      const { data } = ctx.request.body as { data?: any };
 
       console.log("Creating comment with data:", data);
 
