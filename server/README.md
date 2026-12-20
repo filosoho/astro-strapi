@@ -40,6 +40,15 @@ Strapi gives you many possible deployment options for your project including [St
 yarn strapi deploy
 ```
 
+## 🔒 Known audit finding (accepted)
+
+`npm audit` reports one advisory that is intentionally left in place:
+
+- **zod `<4.6.6`** ([GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5)), pulled in by `koa-session@7` via `@strapi/core`. npm shows it as 4 "high" entries because the same issue is counted again for each package above it (koa-session → @strapi/core → …).
+- **Why it's not exploitable here:** koa-session uses zod only to validate its own session *options* object once at startup. Those options come from Strapi's config, not from requests, so no client-controlled data is ever validated by that zod instance. The advisory is about memory exhaustion when validating oversized attacker-supplied collections.
+- **Why it isn't fixed:** koa-session 7 requires the zod 3 API, and no patched zod 3 release exists. koa-session 6 doesn't use zod but lacks `createSession`, which Strapi needs.
+- **When to revisit:** when koa-session or Strapi ships a release on zod ≥ 4.6.6, update and drop this note. All other advisories are resolved, partly through `overrides` in `package.json`.
+
 ## 📚 Learn more
 
 - [Resource center](https://strapi.io/resource-center) - Strapi resource center.
