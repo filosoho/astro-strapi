@@ -15,9 +15,9 @@
     "upgrade:dry": "npx @strapi/upgrade latest --dry"
   },
   "dependencies": {
-    "@strapi/plugin-cloud": "5.67.0",
-    "@strapi/plugin-users-permissions": "5.67.0",
-    "@strapi/strapi": "5.67.0",
+    "@strapi/plugin-cloud": "5.68.0",
+    "@strapi/plugin-users-permissions": "5.68.0",
+    "@strapi/strapi": "5.68.0",
     "better-sqlite3": "13.2.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -57,6 +57,7 @@
     "react-router": "^7.18.7",
     "koa-body": {
       ".": "^8.0.1"
-    }
+    },
+    "axios": "^1.23.0"
   }
 }
